@@ -11,3 +11,5 @@ export const projectService = {
   }),
   deleteProject: (id) => api.delete(`/projects/${id}`),
 };
+
+export default projectService;

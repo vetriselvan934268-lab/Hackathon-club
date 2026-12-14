@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { NotificationProvider } from './context/NotificationContext';
-import { toast } from 'react-hot-toast';
+import { Toaster } from 'react-hot-toast';
 
 // Pages
 import Home from './pages/Home';
@@ -39,7 +39,8 @@ function App() {
   return (
     <AuthProvider>
       <NotificationProvider>
-        <BrowserRouter>
+        <Toaster position="top-right" />
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
           <div className="app-container">
             <Routes>
               {/* Public Routes */}

@@ -7,3 +7,5 @@ export const emailService = {
   updateEmailRequest: (id, data) => api.put(`/email/requests/${id}`, data),
   getEmailLogs: () => api.get('/email/logs'),
 };
+
+export default emailService;

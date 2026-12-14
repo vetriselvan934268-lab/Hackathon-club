@@ -8,3 +8,5 @@ export const memberService = {
   getMemberProfile: (id) => api.get(`/members/${id}/profile`),
   updateOwnProfile: (data) => api.put('/members/profile', data),
 };
+
+export default memberService;

@@ -7,3 +7,5 @@ export const contactService = {
   updateContact: (id, data) => api.put(`/contact/${id}`, data),
   deleteContact: (id) => api.delete(`/contact/${id}`),
 };
+
+export default contactService;

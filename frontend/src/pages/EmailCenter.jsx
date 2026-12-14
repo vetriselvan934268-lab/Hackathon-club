@@ -5,53 +5,44 @@ import { useAuth } from '../context/AuthContext';
 import emailService from '../services/emailService';
 
 const EmailCenter = () => {
-  const { user, isOwner } = useAuth();
+  const { isOwner } = useAuth();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({ recipient_email: '', subject: '', content: '' });
   const [emailRequests, setEmailRequests] = useState([]);
   const [requestsLoading, setRequestsLoading] = useState(false);
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSend = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    try {
-      await emailService.sendEmail(formData);
-      alert('Email sent successfully!');
-      setFormData({ recipient_email: '', subject: '', content: '' });
-      loadRequests();
-    } catch (err) {
-      alert(err.response?.data?.message || 'Failed to send email');
-    } finally {
-      setLoading(false);
-    }
+  const handleChange = (event) => {
+    setFormData({ ...formData, [event.target.name]: event.target.value });
   };
 
   const loadRequests = async () => {
     if (!isOwner) return;
     try {
       setRequestsLoading(true);
-      const res = await emailService.getEmailRequests({ status: 'pending' });
-      setEmailRequests(res.data.requests || []);
-    } catch (err) {
-      console.error('Requests error:', err);
+      const response = await emailService.getEmailRequests({ status: 'pending' });
+      setEmailRequests(response.data.requests || []);
+    } catch (error) {
+      console.error('Requests error:', error);
     } finally {
       setRequestsLoading(false);
     }
   };
 
-  const handleRequestSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
     setLoading(true);
     try {
-      await emailService.createEmailRequest(formData);
-      alert('Email request submitted successfully!');
+      if (isOwner) {
+        await emailService.sendEmail(formData);
+        alert('Email sent successfully!');
+        loadRequests();
+      } else {
+        await emailService.createEmailRequest(formData);
+        alert('Email request submitted successfully!');
+      }
       setFormData({ recipient_email: '', subject: '', content: '' });
-    } catch (err) {
-      alert(err.response?.data?.message || 'Failed to submit request');
+    } catch (error) {
+      alert(error.response?.data?.message || 'Failed to submit email');
     } finally {
       setLoading(false);
     }
@@ -72,10 +63,11 @@ const EmailCenter = () => {
         >
           <div className="card-premium p-6 mb-6">
             <h3 className="font-bold text-text-primary mb-6">Compose Email</h3>
-            <form onSubmit={isOwner ? handleSend : handleRequestSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-5">
               <div className="space-y-2">
-                <label className="label">Recipient Email</label>
+                <label className="label" htmlFor="recipient_email">Recipient Email</label>
                 <input
+                  id="recipient_email"
                   type="email"
                   name="recipient_email"
                   value={formData.recipient_email}
@@ -86,8 +78,9 @@ const EmailCenter = () => {
                 />
               </div>
               <div className="space-y-2">
-                <label className="label">Subject</label>
+                <label className="label" htmlFor="subject">Subject</label>
                 <input
+                  id="subject"
                   type="text"
                   name="subject"
                   value={formData.subject}
@@ -97,56 +90,10 @@ const EmailCenter = () => {
                   required
                 />
               </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-        >
-          <div className="card-premium p-6">
-            <h3 className="font-bold text-text-primary mb-6">
-              {isOwner ? 'Pending Email Requests' : 'Email Request History'}
-            </h3>
-            {requestsLoading ? (
-              <div className="flex items-center justify-center h-40">
-                <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
-              </div>
-            ) : emailRequests.length === 0 ? (
-              <div className="text-center py-8">
-                <Clock className="w-12 h-12 text-text-muted mx-auto mb-4" />
-                <p className="text-text-secondary">No {isOwner ? 'pending requests' : 'requests'} found.</p>
-              </div>
-            ) : (
-              <div className="space-y-3">
-                {emailRequests.map((req) => (
-                  <div key={req.id} className="p-4 rounded-lg bg-bg-card border border-border">
-                    <div className="flex items-start justify-between mb-2">
-                      <h4 className="font-bold text-text-primary">{req.subject}</h4>
-                      <span className={`text-xs font-medium badge ${req.status === 'pending' ? 'badge-warning' : req.status === 'approved' ? 'badge-success' : 'badge-error'}`}>
-                        {req.status}
-                      </span>
-                    </div>
-                    <p className="text-sm text-text-secondary mb-2">{req.recipient_email}</p>
-                    <p className="text-xs text-text-muted">{req.description}</p>
-                    {req.reason && (
-                      <p className="text-xs text-text-muted mt-1"><strong>Reason:</strong> {req.reason}</p>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </motion.div>
-      </div>
-    </div>
-  );
-};
-
-export default EmailCenter;
               <div className="space-y-2">
-                <label className="label">Email Content</label>
+                <label className="label" htmlFor="content">Email Content</label>
                 <textarea
+                  id="content"
                   name="content"
                   value={formData.content}
                   onChange={handleChange}
@@ -170,3 +117,52 @@ export default EmailCenter;
               </p>
             </form>
           </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+        >
+          <div className="card-premium p-6">
+            <h3 className="font-bold text-text-primary mb-6">
+              {isOwner ? 'Pending Email Requests' : 'Email Request History'}
+            </h3>
+            {requestsLoading ? (
+              <div className="flex items-center justify-center h-40">
+                <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
+              </div>
+            ) : emailRequests.length === 0 ? (
+              <div className="text-center py-8">
+                <Clock className="w-12 h-12 text-text-muted mx-auto mb-4" />
+                <p className="text-text-secondary">No {isOwner ? 'pending requests' : 'requests'} found.</p>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {emailRequests.map((request) => (
+                  <div key={request.id} className="p-4 rounded-lg bg-bg-card border border-border">
+                    <div className="flex items-start justify-between mb-2">
+                      <h4 className="font-bold text-text-primary">{request.subject}</h4>
+                      <span className={`text-xs font-medium badge ${request.status === 'pending' ? 'badge-warning' : request.status === 'approved' ? 'badge-success' : 'badge-error'}`}>
+                        {request.status}
+                      </span>
+                    </div>
+                    <p className="text-sm text-text-secondary mb-2">{request.recipient_email}</p>
+                    <p className="text-xs text-text-muted">{request.description}</p>
+                    {request.reason && (
+                      <p className="text-xs text-text-muted mt-1">
+                        <strong>Reason:</strong> {request.reason}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </motion.div>
+      </div>
+    </div>
+  );
+};
+
+export default EmailCenter;

@@ -14,18 +14,19 @@ const Home = () => {
   useEffect(() => {
     const loadData = async () => {
       try {
-        const [pRes, eRes] = await Promise.all([
+        const [projectsResponse, eventsResponse] = await Promise.all([
           projectService.getProjects({ is_published: 'true' }),
           eventService.getEvents({ status: 'upcoming' }),
         ]);
-        setProjects(pRes.data.projects || []);
-        setEvents(eRes.data.events || []);
+        setProjects(projectsResponse.data.projects || []);
+        setEvents(eventsResponse.data.events || []);
       } catch (error) {
         console.error('Home data error:', error);
       } finally {
         setLoading(false);
       }
     };
+
     loadData();
   }, []);
 
@@ -46,6 +47,24 @@ const Home = () => {
       </div>
     );
   }
+
+  const offerings = [
+    {
+      title: 'Project Development',
+      description: 'Collaborate on innovative projects with team members.',
+      icon: <Code className="w-6 h-6 text-primary" />,
+    },
+    {
+      title: 'Hackathon Events',
+      description: 'Participate in and organize hackathon events.',
+      icon: <Layers className="w-6 h-6 text-accent" />,
+    },
+    {
+      title: 'Team Management',
+      description: 'Manage club members and track contributions.',
+      icon: <Users className="w-6 h-6 text-info" />,
+    },
+  ];
 
   return (
     <div className="min-h-screen relative overflow-hidden">
@@ -92,151 +111,6 @@ const Home = () => {
               </motion.p>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
-          {/* Stats Section */}
-          <section className="py-12 px-6 border-y border-border">
-            <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
-              {stats.map((stat, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.1 }}
-                  className="card-premium p-6 text-center"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center mb-4">
-                    {stat.icon}
-                  </div>
-          {/* What We Do */}
-          <section className="py-20 px-6">
-            <div className="max-w-7xl mx-auto">
-              <div className="text-center mb-16">
-                <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-4">What We Do</h2>
-                <p className="text-text-secondary max-w-2xl mx-auto">Building a community of innovators through collaboration and competition.</p>
-              </div>
-              <div className="grid md:grid-cols-3 gap-8">
-                {[{
-                  title: 'Project Development',
-                  description: 'Collaborate on innovative projects with team members.',
-                  icon: <Code className="w-6 h-6 text-primary" />
-                }, {
-                  title: 'Hackathon Events',
-                  description: 'Participate in and organize hackathon events.',
-                  icon: <Layers className="w-6 h-6 text-accent" />
-                }, {
-                  title: 'Team Management',
-                  description: 'Manage club members and track contributions.',
-                  icon: <Users className="w-6 h-6 text-info" />
-                }].map((item, i) => (
-                  <motion.div
-                    key={i}
-          {/* Featured Projects */}
-          <section className="py-20 px-6 bg-bg-panel">
-            <div className="max-w-7xl mx-auto">
-              <div className="flex items-center justify-between mb-10">
-                <div>
-                  <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-2">Featured Projects</h2>
-                  <p className="text-text-secondary">Explore innovative projects built by our club members.</p>
-                </div>
-                <Link to="/projects" className="text-sm font-medium text-primary hover:text-accent transition">
-                  View all →
-                </Link>
-              </div>
-              <div className="grid md:grid-cols-3 gap-6">
-                {projects.slice(0, 6).map((project) => (
-                  <motion.div key={project.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                    <ProjectCard project={project} />
-                  </motion.div>
-                ))}
-          {/* Upcoming Events */}
-          <section className="py-20 px-6">
-            <div className="max-w-7xl mx-auto">
-              <div className="flex items-center justify-between mb-10">
-                <div>
-                  <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-2">Upcoming Hackathons</h2>
-                  <p className="text-text-secondary">Don't miss our upcoming events and hackathons.</p>
-                </div>
-                <Link to="/events" className="text-sm font-medium text-primary hover:text-accent transition">
-                  View all →
-                </Link>
-              </div>
-              <div className="grid md:grid-cols-3 gap-6">
-                {events.slice(0, 3).map((event) => (
-                  <motion.div key={event.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="card-premium p-6">
-                    <div className="flex items-start gap-4 mb-4">
-                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                        <Calendar className="w-6 h-6 text-primary" />
-                      </div>
-                      <div>
-                        <h3 className="font-bold text-text-primary">{event.title}</h3>
-                        <p className="text-text-muted text-xs">{new Date(event.event_date).toLocaleDateString()}</p>
-                      </div>
-                    </div>
-                    <p className="text-text-secondary text-sm mb-4 line-clamp-2">{event.description}</p>
-                    <div className="flex items-center justify-between text-xs text-text-muted border-t border-border pt-3">
-                      <span>{event.status}</span>
-                      {event.registration_link && (
-                        <Link to={event.registration_link} className="text-primary font-medium hover:underline">
-                          Register
-                        </Link>
-                      )}
-                    </div>
-                  </motion.div>
-                ))}
-                {events.length === 0 && (
-                  <div className="col-span-3 card-premium p-12 text-center">
-                    <p className="text-text-secondary">No upcoming events.</p>
-                  </div>
-                )}
-              </div>
-            </div>
-          </section>
-
-          {/* Contact CTA */}
-          <section className="py-20 px-6">
-            <div className="max-w-4xl mx-auto card-premium text-center p-12 md:p-16 rounded-2xl bg-gradient-to-br from-primary/10 to-accent/10 border-primary/20">
-              <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-4">Ready to Join?</h2>
-              <p className="text-text-secondary text-lg mb-8 max-w-xl mx-auto">
-                Become part of our vibrant community of innovators and creators.
-              </p>
-              <Link to="/contact" className="btn btn-primary px-8 py-3">
-                <Mail className="w-5 h-5 mr-2" />
-                Contact Us
-              </Link>
-            </div>
-          </section>
-        </motion.div>
-    </div>
-  );
-};
-                {projects.length === 0 && (
-                  <div className="col-span-3 card-premium p-12 text-center">
-                    <p className="text-text-secondary">No projects available yet.</p>
-                  </div>
-                )}
-              </div>
-            </div>
-          </section>
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.1 }}
-                    className="card-premium p-8"
-                  >
-                    <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
-                      {item.icon}
-                    </div>
-                    <h3 className="text-xl font-bold text-text-primary mb-3">{item.title}</h3>
-                    <p className="text-text-secondary leading-relaxed">{item.description}</p>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </section>
-                  <div className="text-2xl font-bold text-text-primary mb-1">{stat.value}</div>
-                  <div className="text-text-secondary text-sm">{stat.label}</div>
-                </motion.div>
-              ))}
-            </div>
-          </section>
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
                 className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start"
@@ -251,6 +125,134 @@ const Home = () => {
                 </Link>
               </motion.div>
             </div>
+          </div>
+        </section>
+
+        <section className="py-12 px-6 border-y border-border">
+          <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
+            {stats.map((stat) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="card-premium p-6 text-center"
+              >
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center mb-4">
+                  {stat.icon}
+                </div>
+                <div className="text-2xl font-bold text-text-primary mb-1">{stat.value}</div>
+                <div className="text-text-secondary text-sm">{stat.label}</div>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+
+        <section className="py-20 px-6">
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-4">What We Do</h2>
+              <p className="text-text-secondary max-w-2xl mx-auto">
+                Building a community of innovators through collaboration and competition.
+              </p>
+            </div>
+            <div className="grid md:grid-cols-3 gap-8">
+              {offerings.map((item) => (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="card-premium p-8"
+                >
+                  <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
+                    {item.icon}
+                  </div>
+                  <h3 className="text-xl font-bold text-text-primary mb-3">{item.title}</h3>
+                  <p className="text-text-secondary leading-relaxed">{item.description}</p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="py-20 px-6 bg-bg-panel">
+          <div className="max-w-7xl mx-auto">
+            <div className="flex items-center justify-between mb-10">
+              <div>
+                <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-2">Featured Projects</h2>
+                <p className="text-text-secondary">Explore innovative projects built by our club members.</p>
+              </div>
+              <Link to="/projects" className="text-sm font-medium text-primary hover:text-accent transition">
+                View all →
+              </Link>
+            </div>
+            <div className="grid md:grid-cols-3 gap-6">
+              {projects.slice(0, 6).map((project) => (
+                <motion.div key={project.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+                  <ProjectCard project={project} />
+                </motion.div>
+              ))}
+              {projects.length === 0 && (
+                <div className="col-span-3 card-premium p-12 text-center">
+                  <p className="text-text-secondary">No projects available yet.</p>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+
+        <section className="py-20 px-6">
+          <div className="max-w-7xl mx-auto">
+            <div className="flex items-center justify-between mb-10">
+              <div>
+                <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-2">Upcoming Hackathons</h2>
+                <p className="text-text-secondary">Don't miss our upcoming events and hackathons.</p>
+              </div>
+              <Link to="/events" className="text-sm font-medium text-primary hover:text-accent transition">
+                View all →
+              </Link>
+            </div>
+            <div className="grid md:grid-cols-3 gap-6">
+              {events.slice(0, 3).map((event) => (
+                <motion.div key={event.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="card-premium p-6">
+                  <div className="flex items-start gap-4 mb-4">
+                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                      <Calendar className="w-6 h-6 text-primary" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-text-primary">{event.title}</h3>
+                      <p className="text-text-muted text-xs">{new Date(event.event_date).toLocaleDateString()}</p>
+                    </div>
+                  </div>
+                  <p className="text-text-secondary text-sm mb-4 line-clamp-2">{event.description}</p>
+                  <div className="flex items-center justify-between text-xs text-text-muted border-t border-border pt-3">
+                    <span>{event.status}</span>
+                    {event.registration_link && (
+                      <a href={event.registration_link} className="text-primary font-medium hover:underline">
+                        Register
+                      </a>
+                    )}
+                  </div>
+                </motion.div>
+              ))}
+              {events.length === 0 && (
+                <div className="col-span-3 card-premium p-12 text-center">
+                  <p className="text-text-secondary">No upcoming events.</p>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+
+        <section className="py-20 px-6">
+          <div className="max-w-4xl mx-auto card-premium text-center p-12 md:p-16 rounded-2xl bg-gradient-to-br from-primary/10 to-accent/10 border-primary/20">
+            <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-4">Ready to Join?</h2>
+            <p className="text-text-secondary text-lg mb-8 max-w-xl mx-auto">
+              Become part of our vibrant community of innovators and creators.
+            </p>
+            <Link to="/contact" className="btn btn-primary px-8 py-3">
+              <Mail className="w-5 h-5 mr-2" />
+              Contact Us
+            </Link>
           </div>
         </section>
       </motion.div>

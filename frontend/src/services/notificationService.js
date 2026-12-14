@@ -6,3 +6,5 @@ export const notificationService = {
   markAllAsRead: () => api.put('/notifications/read-all'),
   getUnreadCount: () => api.get('/notifications/unread-count'),
 };
+
+export default notificationService;

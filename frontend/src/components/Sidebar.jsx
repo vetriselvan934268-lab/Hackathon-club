@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import { Link, useLocation } from 'react-router-dom';
 import {
-  Layout, Users, Project, Calendar, FileText, Mail, Settings, Shield, LogOut, ChevronRight
+  Layout, Users, FolderKanban, Calendar, FileText, Mail, Settings, Shield, LogOut, ChevronRight
 } from 'lucide-react';
 
 const Sidebar = ({ isOpen, onClose }) => {
@@ -17,7 +17,7 @@ const Sidebar = ({ isOpen, onClose }) => {
   const menuItems = [
     { label: 'Dashboard', icon: <Layout />, path: '/dashboard' },
     { label: 'Team Members', icon: <Users />, path: '/team-members' },
-    { label: 'Projects', icon: <Project />, path: '/projects' },
+    { label: 'Projects', icon: <FolderKanban />, path: '/projects' },
     { label: 'Events', icon: <Calendar />, path: '/events' },
     { label: 'Announcements', icon: <FileText />, path: '/announcements' },
     { label: 'Email Center', icon: <Mail />, path: '/email-center' },
@@ -28,7 +28,7 @@ const Sidebar = ({ isOpen, onClose }) => {
 
   const adminItems = [
     { label: 'Manage Members', icon: <Users />, path: '/admin/members' },
-    { label: 'Manage Projects', icon: <Project />, path: '/admin/projects' },
+    { label: 'Manage Projects', icon: <FolderKanban />, path: '/admin/projects' },
     { label: 'Manage Events', icon: <Calendar />, path: '/admin/events' },
     { label: 'Manage Posts', icon: <FileText />, path: '/admin/posts' },
     { label: 'Email Requests', icon: <Mail />, path: '/admin/requests' },

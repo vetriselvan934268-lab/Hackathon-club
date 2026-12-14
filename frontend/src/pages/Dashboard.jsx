@@ -5,7 +5,7 @@ import { useNotifications } from '../context/NotificationContext';
 import {
   Bar, Line, Pie, ResponsiveContainer, Tooltip, Cell, XAxis, YAxis, CartesianGrid, Legend
 } from 'recharts';
-import { Users, Project, Calendar, FileText, Mail, TrendingUp, Activity } from 'lucide-react';
+import { Users, FolderKanban, Calendar, FileText, Mail, TrendingUp, Activity } from 'lucide-react';
 import memberService from '../services/memberService';
 import eventService from '../services/eventService';
 import announcementService from '../services/announcementService';
@@ -71,7 +71,7 @@ const Dashboard = () => {
         }, {
           title: 'Total Projects',
           value: stats.totalProjects,
-          icon: <Project className="w-5 h-5 text-accent" />,
+          icon: <FolderKanban className="w-5 h-5 text-accent" />,
           color: 'bg-accent/10 text-accent',
           trend: '+8%',
         }, {
@@ -97,6 +97,18 @@ const Dashboard = () => {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-text-muted text-sm">{stat.title}</p>
+                <h3 className="text-2xl font-bold text-text-primary mt-1">{stat.value}</h3>
+                <p className="text-xs text-green-400 mt-1 flex items-center gap-1">
+                  <TrendingUp className="w-3 h-3" /> {stat.trend} from last month
+                </p>
+              </div>
+              <div className={`w-12 h-12 rounded-lg flex items-center justify-center ${stat.color}`}>
+                {stat.icon}
+              </div>
+            </div>
+          </motion.div>
+        ))}
+      </div>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -108,7 +120,7 @@ const Dashboard = () => {
             <div className="space-y-3">
               {[{
                 label: 'View Projects',
-                icon: <Project />,
+                icon: <FolderKanban />,
               }, {
                 label: 'View Events',
                 icon: <Calendar />,
@@ -209,15 +221,3 @@ const Dashboard = () => {
 };
 
 export default Dashboard;
-                <h3 className="text-2xl font-bold text-text-primary mt-1">{stat.value}</h3>
-                <p className="text-xs text-green-400 mt-1 flex items-center gap-1">
-                  <TrendingUp className="w-3 h-3" /> {stat.trend} from last month
-                </p>
-              </div>
-              <div className={`w-12 h-12 rounded-lg flex items-center justify-center ${stat.color}`}>
-                {stat.icon}
-              </div>
-            </div>
-          </motion.div>
-        ))}
-      </div>

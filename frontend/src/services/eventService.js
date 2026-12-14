@@ -11,3 +11,5 @@ export const eventService = {
   }),
   deleteEvent: (id) => api.delete(`/events/${id}`),
 };
+
+export default eventService;

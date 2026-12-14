@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
-import { Search, Project, Trash2, Edit3, Code, Github, Globe } from 'lucide-react';
+import { Search, FolderKanban, Trash2, Edit3, Code, Github, Globe } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import projectService from '../services/projectService';
 import { error as showError } from '../context/NotificationContext';
@@ -53,7 +53,7 @@ const ManageProjects = () => {
             <p className="text-text-secondary">View and manage club projects.</p>
           </div>
           <Link to="/admin/projects/add" className="btn btn-primary">
-            <Project className="w-4 h-4 mr-2" />
+            <FolderKanban className="w-4 h-4 mr-2" />
             Add Project
           </Link>
         </div>

@@ -11,3 +11,5 @@ export const announcementService = {
   }),
   deleteAnnouncement: (id) => api.delete(`/announcements/${id}`),
 };
+
+export default announcementService;

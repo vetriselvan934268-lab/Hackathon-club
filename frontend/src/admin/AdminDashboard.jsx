@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { Users, Project, Calendar, FileText, Mail } from 'lucide-react';
+import { Users, FolderKanban, Calendar, FileText, Mail } from 'lucide-react';
 import memberService from '../services/memberService';
 import projectService from '../services/projectService';
 import eventService from '../services/eventService';
@@ -47,7 +47,7 @@ const AdminDashboard = () => {
 
   const statItems = [
     { title: 'Total Team Members', value: stats.totalMembers, icon: <Users />, color: 'text-primary' },
-    { title: 'Total Projects', value: stats.totalProjects, icon: <Project />, color: 'text-accent' },
+    { title: 'Total Projects', value: stats.totalProjects, icon: <FolderKanban />, color: 'text-accent' },
     { title: 'Hackathon Events', value: stats.totalEvents, icon: <Calendar />, color: 'text-info' },
     { title: 'Announcements', value: stats.totalAnnouncements, icon: <FileText />, color: 'text-violet' },
     { title: 'Pending Email Requests', value: stats.pendingEmails, icon: <Mail />, color: 'text-warning' },
@@ -87,6 +87,8 @@ const AdminDashboard = () => {
               </div>
             </div>
           </motion.div>
+        ))}
+      </div>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -163,5 +165,3 @@ const AdminDashboard = () => {
 };
 
 export default AdminDashboard;
-        ))}
-      </div>
