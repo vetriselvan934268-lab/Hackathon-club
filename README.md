@@ -160,6 +160,11 @@ The owner email is configured via the `OWNER_EMAIL` environment variable.
 2. Deploy `dist/` folder to your hosting provider
 3. Update `CLIENT_URL` in backend `.env`
 
+### GitHub Pages preview
+The frontend is published automatically from the `main` branch using GitHub Actions at
+https://vetriselvan934268-lab.github.io/Hackathon-club/.
+This static preview does not host the Express API or MySQL database, so data, login, and other backend-dependent features require a separately deployed backend and production database.
+
 ## License
 
 MIT License
